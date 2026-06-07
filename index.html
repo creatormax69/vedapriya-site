@@ -1,0 +1,313 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Journey to the Truth</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:linear-gradient(180deg,#050505,#0d1117,#050505);
+color:white;
+font-family:'Inter',sans-serif;
+overflow-x:hidden;
+}
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+z-index:-1;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 4s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:.2;}
+50%{opacity:1;}
+}
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:5rem;
+font-weight:600;
+letter-spacing:3px;
+animation:fadeUp 2s ease;
+}
+
+.hero p{
+margin-top:20px;
+opacity:.7;
+font-size:1.1rem;
+}
+
+.section{
+max-width:800px;
+margin:auto;
+padding:100px 30px;
+text-align:center;
+opacity:0;
+transform:translateY(50px);
+transition:1.2s ease;
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.section p{
+line-height:2;
+font-size:1.1rem;
+}
+
+.quote{
+font-family:'Cormorant Garamond',serif;
+font-size:2rem;
+line-height:1.5;
+}
+
+.divider{
+text-align:center;
+opacity:.3;
+font-size:2rem;
+}
+
+.reveal{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.reveal h2{
+font-family:'Cormorant Garamond',serif;
+font-size:4rem;
+margin-bottom:20px;
+}
+
+.reveal p{
+font-size:1.2rem;
+line-height:2;
+}
+
+.name{
+margin-top:40px;
+font-size:1.8rem;
+letter-spacing:2px;
+}
+
+.final{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.final h1{
+font-family:'Cormorant Garamond',serif;
+font-size:5rem;
+margin-bottom:30px;
+}
+
+.final p{
+font-size:1.5rem;
+line-height:2;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:768px){
+
+.hero h1,
+.final h1{
+font-size:3rem;
+}
+
+.reveal h2{
+font-size:2.5rem;
+}
+
+.quote{
+font-size:1.5rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<section class="hero">
+<div>
+<h1>A Journey</h1>
+<p>Scroll down.</p>
+</div>
+</section>
+
+<section class="section">
+<p>
+Maybe you've noticed some clues already.
+<br><br>
+Maybe you've known someone who has been a part of many MUNs.
+<br><br>
+Maybe you've crossed paths with the answer without even realizing it.
+</p>
+</section>
+
+<div class="divider">✦</div>
+
+<section class="section">
+<p>
+Before I continue, there's something important I want to clear up.
+<br><br>
+The earlier website may have created some confusion about who was behind it.
+<br><br>
+The feelings, the intention, and this confession have always been mine.
+<br><br>
+I did get help building the website, but only technically.
+Everything you're reading, and the reason you're here, comes from me.
+</p>
+</section>
+
+<div class="divider">✦</div>
+
+<section class="section">
+<p class="quote">
+"If life were an algorithm,
+every path I've taken somehow keeps converging toward you."
+</p>
+</section>
+
+<div class="divider">✦</div>
+
+<section class="section">
+<p class="quote">
+"Maybe that's the difference between artificial intelligence and human feelings.
+One can generate words.
+The other gives them meaning."
+</p>
+</section>
+
+<section class="reveal">
+<h2>Every clue led here.</h2>
+
+<p>
+Not to reveal a mystery.
+<br><br>
+But to reveal a person.
+</p>
+
+<div class="name">
+A. S. Anandapadmanabhan
+</div>
+</section>
+
+<section class="final">
+
+<h1>Vedapriya</h1>
+
+<p>
+There are no more clues.
+<br>
+No more puzzles.
+<br>
+No more mysteries.
+<br><br>
+Just the truth.
+<br><br>
+I love you.
+</p>
+
+<br><br>
+
+<p>
+— A. S. Anandapadmanabhan
+</p>
+
+</section>
+
+<script>
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement('div');
+star.classList.add('star');
+
+star.style.left=Math.random()*100+'%';
+star.style.top=Math.random()*100+'%';
+
+star.style.animationDelay=Math.random()*4+'s';
+
+document.getElementById('stars').appendChild(star);
+
+}
+
+const sections=document.querySelectorAll('.section');
+
+window.addEventListener('scroll',()=>{
+
+sections.forEach(section=>{
+
+const top=section.getBoundingClientRect().top;
+
+if(top<window.innerHeight-100){
+section.classList.add('show');
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
+```
